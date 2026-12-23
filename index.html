@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; frame-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>访客预览</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#051417;color:#f4fffa;font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#gate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:28px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 22% -20%,#134549,transparent 58%),radial-gradient(ellipse at 86% 110%,#103136,transparent 45%)}
+#gate::after,#gate::before{content:"";position:absolute;pointer-events:none;width:85vmax;height:85vmax;border-radius:50%;border:1px solid #a2efda1a;left:58%;top:42%;box-shadow:0 0 0 38px #78ebd004,0 0 0 85px #78ebd003}
+#gate::before{left:auto;right:67%;top:auto;bottom:65%}
+form{width:min(100%,368px);position:relative;z-index:1}
+.mark{display:flex;align-items:center;gap:12px;color:#9eeada;font-size:11px;font-weight:570;letter-spacing:.2em;margin:0 0 34px}
+h1{font-size:clamp(34px,7vw,47px);line-height:1.22;margin:0 0 12px;font-weight:600;letter-spacing:.02em}
+p{font-size:15px;color:#b1c9c7;line-height:1.75;margin:0 0 30px}
+input,button{font:inherit;border-radius:12px;height:54px;transition:.2s}
+input{background:#05101277;color:white;width:100%;padding:0 60px 0 16px;border:1px solid #a6c8bf59;font-size:17px;letter-spacing:.04em}
+input:focus-visible,button:focus-visible{outline:2px solid #adffe9;outline-offset:3px}
+input::placeholder{color:#92a7a6;font-size:15px}
+.field{position:relative}
+button{cursor:pointer;border:0;font-weight:600}
+#toggle{position:absolute;right:0;top:0;padding:0 16px;color:#a7e0d5;background:none;font-size:14px}
+#open{margin:14px 0 0;width:100%;background:#a1f3dc;color:#0a2425;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:16px}
+#open:hover{background:#c2ffef}button:disabled{opacity:.72}
+#msg{margin-top:14px;font-size:14px;color:#ffceb7;min-height:25px}
+small{display:block;color:#8ea6a6;font-size:12px;margin-top:20px}
+.bar{height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;gap:12px;background:#0c292e;color:#a8cec7;font-size:12px;line-height:1}
+.bar a{text-decoration:none;color:#a1f3dc;font-weight:600;line-height:32px;font-size:13px}
+.bar:not([hidden])+iframe{top:32px;height:calc(100% - 32px)}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#051417}
+[hidden]{display:none!important}
+</style>
+</head><body>
+<main id="gate"><form autocomplete="off">
+<div class="mark"><svg width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.55" viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="12" width="22" height="16" rx="5"/><path d="M8.5 12V9a6.5 6.5 0 1113 0v3M15 18v4"/></svg>PRIVATE PREVIEW</div>
+<h1>访客预览</h1>
+<p>请输入分享人单独发给你的访问口令。</p>
+<div class="field"><input type="password" id="code" required maxlength="80" placeholder="访问口令" aria-label="访问口令" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="toggle" type="button">显示</button></div>
+<button type="submit" id="open"><span>进入预览</span><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<div id="msg" role="status" aria-live="polite"></div>
+<small>无需注册 · 刷新或关闭后需重新输入口令</small>
+<noscript>请在支持 JavaScript 的浏览器中打开。</noscript>
+</form></main>
+<script src="inflate.js"></script><script src="viewer.js"></script>
+</body></html>
